@@ -1,0 +1,30 @@
+Database uji dibuat.
+Selesai: 5 user, 8 alat, 5 peminjaman.
+PASS  TC-01  Login anggota dengan data benar
+PASS  TC-02  Login dengan kata sandi salah ditolak 401 dan tidak ada sesi
+PASS  TC-03  Admin menambah alat valid dan alat muncul di daftar
+PASS  TC-04  Jumlah total 0 ditolak 400 dan tidak tersimpan
+PASS  TC-05  Alat total 5 dengan pinjaman Disetujui 2 menampilkan tersedia 3
+PASS  TC-06  Anggota mengajukan 2 unit dengan tanggal valid, status Diajukan
+PASS  TC-07  Jumlah melebihi tersedia ditolak 400
+PASS  TC-08  Tanggal kembali sebelum tanggal pinjam ditolak 400
+PASS  TC-09  Batas durasi: 7 hari diterima, 8 hari ditolak
+PASS  TC-10  Pengurus menyetujui, status Disetujui dan tersedia turun dari 5 ke 3
+PASS  TC-11  Tolak tanpa alasan ditolak sistem, dengan alasan berstatus Ditolak
+PASS  TC-12  Menyetujui pengajuan yang sudah Disetujui ditolak 409, status tidak berubah
+PASS  TC-13  Pengembalian kondisi baik: Dikembalikan dan tersedia pulih ke 5
+PASS  TC-14  Kondisi rusak berat: jumlah rusak jadi 2 dan tersedia 3
+PASS  TC-15  Anggota hanya melihat pinjaman miliknya sendiri
+PASS  TC-16  Laporan periode: jumlah per status dan total unit sesuai data
+PASS  TC-17  Anggota ke laporan, persetujuan, kelola alat = 403; anonim = 401
+PASS  TC-18  Kata sandi di database berupa hash, bukan teks asli
+PASS  TC-19  Dua pengajuan 3 unit pada stok 5: yang kedua gagal, tersedia tetap 2 (tidak negatif)
+PASS  TC-20  Daftar alat dengan 500+ data dimuat di bawah 3 detik (0 dtk)
+PASS  TC-22  Anggota dengan pinjaman terlambat tidak bisa mengajukan baru (400)
+PASS  TC-23  Anggota dengan pinjaman belum lewat tanggal tetap bisa mengajukan
+PASS  TC-24  Riwayat memberi label Terlambat pada pinjaman yang lewat tanggal kembali
+
+Total: 23, gagal: 0 (TC-21 dicek setelah server dimulai ulang)
+PASS  TC-21  Data alat masih ada setelah server dimulai ulang
+
+Total: 1, gagal: 0
