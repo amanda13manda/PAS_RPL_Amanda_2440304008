@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiAlat Nelayan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="atas">
+        <div class="merek">SiAlat Nelayan<small>Peminjaman peralatan kelompok</small></div>
+        <nav id="menu" aria-label="Menu utama"></nav>
+        <div id="info-user"></div>
+    </header>
+
+    <main>
+        <div id="pesan" role="status"></div>
+
+        <!-- login -->
+        <section id="halaman-login" class="halaman kotak-login" hidden>
+            <h1>Masuk</h1>
+            <form id="form-login">
+                <label for="username">Username</label>
+                <input type="text" id="username" autocomplete="username" value="anggota1">
+                <label for="password">Kata sandi</label>
+                <input type="password" id="password" autocomplete="current-password" value="anggota123">
+                <button type="submit" class="tombol utama">Masuk</button>
+            </form>
+            <h2>Akun demo</h2>
+            <table class="kecil">
+                <tr><th>Username</th><th>Sandi</th><th>Peran</th></tr>
+                <tr><td>anggota1 / 2 / 3</td><td>anggota123</td><td>anggota</td></tr>
+                <tr><td>pengurus</td><td>pengurus123</td><td>pengurus</td></tr>
+                <tr><td>admin</td><td>admin123</td><td>admin</td></tr>
+            </table>
+            <p class="catatan">Coba masuk sebagai anggota3 lalu ajukan pinjaman untuk melihat aturan keterlambatan.</p>
+        </section>
+
+        <!-- daftar alat -->
+        <section id="halaman-alat" class="halaman" hidden>
+            <h1>Daftar alat</h1>
+            <div class="kotak">
+                <div class="baris-filter">
+                    <label>Cari nama
+                        <input type="text" id="cari-alat" placeholder="contoh: jaring">
+                    </label>
+                    <label>Kategori
+                        <select id="filter-kategori">
+                            <option value="">Semua</option>
+                            <option>Penangkapan</option>
+                            <option>Keselamatan</option>
+                            <option>Navigasi</option>
+                            <option>Penyimpanan</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="geser">
+                    <table>
+                        <thead><tr><th>Alat</th><th>Kategori</th><th class="angka">Total</th><th class="angka">Rusak</th><th class="angka">Tersedia</th></tr></thead>
+                        <tbody id="isi-alat"></tbody>
+                    </table>
+                </div>
+                <p class="catatan">Tersedia = total - rusak berat - jumlah pada pinjaman yang sedang Disetujui.</p>
+            </div>
+        </section>
+
+        <!-- ajukan pinjaman -->
+        <section id="halaman-ajukan" class="halaman" hidden>
+            <h1>Ajukan pinjaman</h1>
+            <div class="kotak">
+                <form id="form-ajukan" class="kisi">
+                    <label>Alat <select id="aj-alat"></select></label>
+                    <label>Jumlah <input type="number" id="aj-jumlah" value="1"></label>
+                    <label>Tanggal pinjam <input type="date" id="aj-pinjam"></label>
+                    <label>Rencana kembali (maks. 7 hari) <input type="date" id="aj-kembali"></label>
+                    <button type="submit" class="tombol utama">Kirim pengajuan</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- riwayat -->
+        <section id="halaman-riwayat" class="halaman" hidden>
+            <h1 id="judul-riwayat">Riwayat</h1>
+            <div class="kotak geser">
+                <table>
+                    <thead><tr><th>#</th><th class="kol-peminjam">Anggota</th><th>Alat</th><th class="angka">Jml</th><th>Pinjam</th><th>Rencana kembali</th><th>Status</th><th>Keterangan</th></tr></thead>
+                    <tbody id="isi-riwayat"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- persetujuan (pengurus) -->
+        <section id="halaman-persetujuan" class="halaman" hidden>
+            <h1>Persetujuan</h1>
+            <h2>Menunggu keputusan</h2>
+            <div class="kotak geser">
+                <table>
+                    <thead><tr><th>#</th><th>Anggota</th><th>Alat</th><th class="angka">Jml</th><th>Tanggal</th><th class="angka">Tersedia</th><th>Keputusan</th></tr></thead>
+                    <tbody id="isi-menunggu"></tbody>
+                </table>
+            </div>
+            <h2>Sedang dipinjam (catat pengembalian)</h2>
+            <div class="kotak geser">
+                <table>
+                    <thead><tr><th>#</th><th>Anggota</th><th>Alat</th><th class="angka">Jml</th><th>Rencana kembali</th><th>Pengembalian</th></tr></thead>
+                    <tbody id="isi-dipinjam"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- laporan -->
+        <section id="halaman-laporan" class="halaman" hidden>
+            <h1>Laporan peminjaman</h1>
+            <div class="kotak">
+                <form id="form-laporan" class="kisi">
+                    <label>Dari (tanggal pinjam) <input type="date" id="lap-dari"></label>
+                    <label>Sampai <input type="date" id="lap-sampai"></label>
+                    <button type="submit" class="tombol utama">Tampilkan</button>
+                </form>
+            </div>
+            <h2 id="judul-rekap">Rekap</h2>
+            <div class="ringkasan" id="ringkasan"></div>
+            <h2>Alat paling sering dipinjam</h2>
+            <div class="kotak geser">
+                <table>
+                    <thead><tr><th>Alat</th><th class="angka">Unit</th></tr></thead>
+                    <tbody id="isi-teratas"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- kelola alat (admin) -->
+        <section id="halaman-kelola" class="halaman" hidden>
+            <h1>Kelola alat</h1>
+            <div class="kotak">
+                <h2 id="judul-form-alat">Tambah alat</h2>
+                <form id="form-alat" class="kisi">
+                    <input type="hidden" id="alat-id" value="">
+                    <label>Nama <input type="text" id="alat-nama"></label>
+                    <label>Kategori
+                        <select id="alat-kategori">
+                            <option>Penangkapan</option>
+                            <option>Keselamatan</option>
+                            <option>Navigasi</option>
+                            <option>Penyimpanan</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </label>
+                    <label>Jumlah total <input type="number" id="alat-total" value="1"></label>
+                    <label>Jumlah rusak berat <input type="number" id="alat-rusak" value="0"></label>
+                    <div class="baris-tombol">
+                        <button type="submit" class="tombol utama">Simpan</button>
+                        <button type="button" class="tombol" id="batal-alat" hidden>Batal</button>
+                    </div>
+                </form>
+            </div>
+            <h2>Inventaris</h2>
+            <div class="kotak geser">
+                <table>
+                    <thead><tr><th>Alat</th><th>Kategori</th><th class="angka">Total</th><th class="angka">Rusak</th><th class="angka">Tersedia</th><th></th></tr></thead>
+                    <tbody id="isi-kelola"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>SiAlat Nelayan - PAS Rekayasa Perangkat Lunak, Proyek 8. Data contoh fiktif.</footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/alat.js"></script>
+    <script src="js/pinjam.js"></script>
+    <script src="js/persetujuan.js"></script>
+    <script src="js/laporan.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

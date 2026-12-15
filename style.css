@@ -1,0 +1,72 @@
+/* tampilan SiAlat Nelayan */
+:root {
+    --latar: #f3f6f7;
+    --kartu: #ffffff;
+    --teks: #12262f;
+    --abu: #55707c;
+    --garis: #d5e0e4;
+    --utama: #0b6e7f;
+    --utama-teks: #ffffff;
+    --merah: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --latar: #0d1b21;
+        --kartu: #14282f;
+        --teks: #e4eef1;
+        --abu: #93aab3;
+        --garis: #26414b;
+        --utama: #4fc1d3;
+        --utama-teks: #06222a;
+        --merah: #ff9a92;
+    }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--latar); color: var(--teks); font-family: Arial, Helvetica, sans-serif; font-size: 15px; line-height: 1.5; }
+main, .atas, footer { max-width: 1000px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+main { padding-top: 16px; padding-bottom: 16px; }
+.atas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding-top: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--garis); }
+.merek { font-size: 22px; font-weight: bold; color: var(--utama); margin-right: auto; }
+.merek small { display: block; font-size: 12px; font-weight: normal; color: var(--abu); }
+nav { display: flex; flex-wrap: wrap; gap: 6px; }
+nav button, .tombol { font: inherit; font-size: 14px; border: 1px solid var(--garis); background: var(--kartu); color: var(--teks); padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+nav button[aria-current="page"], .tombol.utama { background: var(--utama); color: var(--utama-teks); border-color: var(--utama); }
+.tombol.kecil { padding: 4px 10px; font-size: 13px; }
+.tombol.bahaya { color: var(--merah); border-color: var(--merah); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--utama); outline-offset: 2px; }
+#info-user { font-size: 13px; color: var(--abu); }
+h1 { font-size: 24px; margin: 0 0 12px; }
+h2 { font-size: 18px; margin: 24px 0 10px; }
+.kotak { background: var(--kartu); border: 1px solid var(--garis); border-radius: 8px; padding: 16px; }
+.kotak-login { max-width: 380px; margin: 24px auto; }
+.geser { overflow-x: auto; }
+table { width: 100%; min-width: 540px; border-collapse: collapse; }
+table.kecil { min-width: 0; font-size: 13px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--garis); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; color: var(--abu); }
+.angka { text-align: right; }
+td.habis { color: var(--merah); font-weight: bold; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--abu); min-width: 0; margin-bottom: 8px; }
+input, select { font: inherit; padding: 8px 10px; border: 1px solid var(--garis); border-radius: 6px; background: var(--latar); color: var(--teks); width: 100%; min-width: 0; }
+.kisi { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4px 16px; align-items: end; }
+.baris-filter { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+.baris-filter label { width: 220px; }
+.baris-tombol { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.baris-tombol input { width: 150px; padding: 4px 8px; }
+.baris-tombol select { width: auto; padding: 4px 8px; }
+.catatan { color: var(--abu); font-size: 13px; }
+.pesan { padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; font-weight: bold; }
+.pesan.ok { background: #ddf2e6; color: #1b7a46; }
+.pesan.err { background: #fadad7; color: #b3261e; }
+.label { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: 12px; font-weight: bold; }
+.s-Diajukan { background: #dce8f8; color: #1d4f91; }
+.s-Disetujui { background: #fbebc8; color: #8a5a00; }
+.s-Dikembalikan { background: #ddf2e6; color: #1b7a46; }
+.s-Ditolak { background: #fadad7; color: #b3261e; }
+.s-Terlambat { background: #b3261e; color: #ffffff; }
+.ringkasan { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.angka-besar { background: var(--kartu); border: 1px solid var(--garis); border-radius: 8px; padding: 10px 12px; }
+.angka-besar b { display: block; font-size: 24px; }
+.angka-besar span { font-size: 12px; color: var(--abu); }
+footer { padding-top: 12px; padding-bottom: 24px; font-size: 12px; color: var(--abu); }
+[hidden] { display: none !important; }
